@@ -224,6 +224,22 @@ body {
 }
 .cta::before { content: "\25B6\00a0"; }
 
+/* tile with more than one destination: a panel holding several links */
+.tile--multi:hover,
+.tile--multi:focus-within {
+  background: var(--panel-hi);
+  color: var(--text-hi);
+  transform: translate(-2px, -2px);
+}
+.tile--multi:hover h3, .tile--multi:focus-within h3 { color: var(--gold); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.cta-row .cta { text-decoration: none; }
+.cta-row .cta:hover,
+.cta-row .cta:focus-visible { color: var(--text-hi); text-decoration: underline; outline: none; }
+
+/* small pixel-art screenshots: scale up with hard pixels and keep the whole frame */
+.thumb--pixel img { object-fit: contain; image-rendering: pixelated; }
+
 .site-link {
   position: fixed;
   right: 12px;

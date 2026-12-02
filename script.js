@@ -155,7 +155,9 @@
     }
     tile.addEventListener("mouseenter", start);
     tile.addEventListener("mouseleave", stop);
-    tile.addEventListener("focus", start);
-    tile.addEventListener("blur", stop);
+    tile.addEventListener("focusin", start);
+    tile.addEventListener("focusout", function (e) {
+      if (!tile.contains(e.relatedTarget)) stop();
+    });
   });
 })();
